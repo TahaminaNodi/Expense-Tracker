@@ -1,0 +1,128 @@
+Here is a clean **SQL script for full User CRUD** (Create, Read, Update, Delete) for your Expense Tracker project.
+
+You can run this in **MySQL**, **MariaDB**, **PostgreSQL** (minor changes), or **SQLite**.
+
+---
+
+# ✅ **1. Create Users Table**
+
+```sql
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+---
+
+# ✅ **2. Create (INSERT) – Add New User**
+
+```sql
+INSERT INTO users (name, email, password)
+VALUES ('John Doe', 'john@example.com', 'hashed_password_here');
+```
+
+👉 *Always store hashed passwords, not plain text.*
+
+---
+
+# ✅ **3. Read (SELECT) – Get All Users**
+
+```sql
+SELECT * FROM users;
+```
+
+---
+
+# ✅ **Read (SELECT) – Get User by ID**
+
+```sql
+SELECT * FROM users WHERE id = 1;
+```
+
+---
+
+# Read (SELECT) – Login Check (email + password)
+
+```sql
+SELECT * FROM users 
+WHERE email = 'john@example.com' 
+AND password = 'hashed_password_here';
+```
+
+---
+
+# ✅ **4. Update User**
+
+```sql
+UPDATE users
+SET name = 'John Updated', email = 'newmail@example.com'
+WHERE id = 1;
+```
+
+---
+
+# Update Password Only
+
+```sql
+UPDATE users
+SET password = 'new_hashed_password'
+WHERE id = 1;
+```
+
+---
+
+# ✓ Optional: Soft Delete (recommended)
+
+Instead of deleting permanently:
+
+### Add this column first:
+
+```sql
+ALTER TABLE users ADD COLUMN is_deleted TINYINT DEFAULT 0;
+```
+
+### Soft delete:
+
+```sql
+UPDATE users
+SET is_deleted = 1
+WHERE id = 1;
+```
+
+### Fetch only active users:
+
+```sql
+SELECT * FROM users WHERE is_deleted = 0;
+```
+
+---
+
+# ❌ **5. Hard Delete User (Permanent)**
+
+```sql
+DELETE FROM users WHERE id = 1;
+```
+
+---
+
+# 🎯 Bonus: Create Expenses Table Linked With Users
+
+To connect expenses to user accounts:
+
+```sql
+CREATE TABLE expenses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+```
+
+
